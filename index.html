@@ -72,6 +72,10 @@ select,input{width:100%;padding:11px 10px;border:1px solid var(--line);border-ra
 .op .d{font-size:12px;color:var(--muted);min-width:68px}.op .t{flex:1;font-size:13.5px}.op .t small{display:block;color:var(--muted);font-size:12px}
 .op .m{text-align:right;white-space:nowrap;font-weight:700;font-size:14px}.op .m small{display:block;font-weight:600;font-size:11px}
 .dk{color:var(--blue)}.kr{color:var(--green)}
+.ph{display:inline-block;margin-top:3px;font-size:12px;color:var(--blue);text-decoration:underline;cursor:pointer}
+.pv{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;z-index:20;align-items:center;justify-content:center;padding:calc(var(--st) + 50px) 12px calc(var(--sb) + 20px)}
+.pv img{max-width:100%;max-height:100%;border-radius:8px;object-fit:contain}
+.pvx{position:absolute;top:calc(var(--st) + 10px);right:14px;color:#fff;font-size:28px;line-height:1;padding:6px 10px}
 .leg{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + var(--sb))}
 nav.tabs button{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:#9CA3AF;padding:4px 0}
@@ -155,6 +159,7 @@ nav.tabs button.on{color:var(--navy);font-weight:700}nav.tabs button.on b{filter
   <button data-v="docs"><b>📄</b>Документы</button>
 </nav>
 <div id="toast"></div>
+<div class="pv" id="pv" onclick="this.style.display='none'"><span class="pvx">✕</span><img id="pvi" alt="Накладная"></div>
 
 <script>
 var API='https://script.google.com/macros/s/AKfycbwocMnJ8wofRt3TZrJ4TOUk8e0rBemMNzzN43MgspMt_oNZr-yAh2ORfzqUulYu8A/exec';
@@ -268,12 +273,14 @@ function viewAkt(btn){
     else res='<div class="res" style="background:var(--red-bg);color:var(--red)">Мы должны '+esc(a.party)+' '+usd2(-a.close)+'<small>'+esc(a.words)+'</small></div>';
     var h='<div class="av"><h5>Акт сверки · '+esc(a.party)+'</h5><div class="per">'+esc(a.company)+' · с '+esc(a.from)+' по '+esc(a.to)+' · USD</div>'+res;
     h+='<div class="mini"><div><span>Сальдо на начало</span><b class="'+(a.open<0?'neg':'')+'">'+usd2(a.open)+'</b></div><div><span>Сальдо на конец</span><b class="'+(a.close<0?'neg':'')+'">'+usd2(a.close)+'</b></div><div><span>Дебет за период</span><b class="dk">'+usd2(a.sd)+'</b></div><div><span>Кредит за период</span><b class="kr">'+usd2(a.sc)+'</b></div></div>';
-    h+='<div style="margin-top:8px">'+(a.items.length?a.items.map(function(x){var d=x.deb>0;return '<div class="op"><div class="d">'+esc(x.date)+'</div><div class="t">'+esc(x.text)+'<small>'+esc(x.doc)+'</small></div><div class="m '+(d?'dk':'kr')+'">'+usd2(d?x.deb:x.cred)+'<small>'+(d?'дебет':'кредит')+'</small></div></div>'}).join(''):'<div class="empty">Операций за период нет</div>')+'</div>';
+    h+='<div style="margin-top:8px">'+(a.items.length?a.items.map(function(x){var d=x.deb>0;return '<div class="op"><div class="d">'+esc(x.date)+'</div><div class="t">'+esc(x.text)+'<small>'+esc(x.doc)+'</small>'+(x.photo?'<span class="ph" data-ph="'+esc(x.photo)+'">📎 накладная</span>':'')+'</div><div class="m '+(d?'dk':'kr')+'">'+usd2(d?x.deb:x.cred)+'<small>'+(d?'дебет':'кредит')+'</small></div></div>'}).join(''):'<div class="empty">Операций за период нет</div>')+'</div>';
     h+='<div class="leg">Дебет — отгрузки клиенту и наши оплаты поставщику. Кредит — оплаты от клиента и поставки нам. Сальдо «+» — контрагент должен нам, «−» — мы должны ему.</div></div>';
     $('a-view').innerHTML=h;$('a-view').scrollIntoView({behavior:'smooth',block:'start'});
   }).catch(function(e){toast('Ошибка: '+e.message,1)}).then(function(){btn.disabled=false;btn.textContent=old});
 }
 
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-ph]');if(!t)return;
+  toast('Загружаю фото…');api('api=photo&id='+encodeURIComponent(t.getAttribute('data-ph'))).then(function(p){$('pvi').src='data:'+p.mime+';base64,'+p.b64;$('pv').style.display='flex';$('toast').style.display='none'}).catch(function(err){toast('Фото: '+err.message,1)})});
 var last=ls('bm_last');if(last){try{render(JSON.parse(last))}catch(e){}}else document.body.classList.add('skel');
 load();
 document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
