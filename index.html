@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BLACK MINERAL</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BLACK MINERAL">
+<meta name="theme-color" content="#1F3A5F">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{--bg:#F2F4F7;--card:#fff;--ink:#1F2A37;--muted:#6B7280;--line:#E5E7EB;--navy:#1F3A5F;--navy2:#16304F;--gold:#C9A55C;
+--green:#1E6B34;--green-bg:#E6F4EA;--blue:#1A4A8A;--amber:#8A5A00;--amber-bg:#FEF3D7;--red:#B42318;--red-bg:#FDECEA;
+--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;padding:calc(var(--st) + 12px) 16px 14px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.3px}
+.sub{font-size:12px;color:#B9C8DC;margin-top:3px}
+.ref{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;width:42px;height:42px;font-size:20px;flex:none}
+main{padding:12px 12px calc(84px + var(--sb));max-width:720px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{background:var(--card);border-radius:14px;padding:12px;border-top:3px solid;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.k .l{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.k .v{font-size:21px;font-weight:800;color:var(--navy);margin:4px 0 2px;white-space:nowrap}
+.k .s{font-size:11.5px;color:var(--muted)}
+.neg{color:var(--red)!important}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-top:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.card h3{margin:0 0 10px;font-size:14px;color:var(--navy)}
+.bar{display:grid;grid-template-columns:84px 1fr 70px;gap:8px;align-items:center;font-size:13px;margin:8px 0}
+.track{height:12px;background:#EEF1F4;border-radius:6px;overflow:hidden}.track i{display:block;height:100%;background:var(--green);border-radius:6px}
+.bar b{text-align:right}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini div{background:#F7F9FB;border-radius:10px;padding:9px}.mini span{display:block;font-size:11.5px;color:var(--muted)}.mini b{font-size:17px;color:var(--navy)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #F1F2F4;font-size:14px}
+.row:last-child{border-bottom:none}.row .n{flex:1;min-width:0}.row .n small{display:block;color:var(--muted);font-size:12px}
+.row .a{text-align:right;white-space:nowrap;font-weight:700}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700;margin-top:3px}
+.p-red{background:var(--red-bg);color:var(--red)}.p-amber{background:var(--amber-bg);color:var(--amber)}.p-ok{background:var(--green-bg);color:var(--green)}
+.empty{color:var(--muted);font-size:13px;padding:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}th{color:var(--muted);font-weight:600;font-size:11.5px;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:8px 4px;border-bottom:1px solid #F1F2F4;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal}
+tr.tot td{font-weight:800;color:var(--green);background:var(--green-bg)}
+.doc{display:flex;gap:12px;align-items:flex-start}
+.doc .e{font-size:26px;line-height:1}.doc h4{margin:0;font-size:15px;color:var(--navy)}.doc p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin:10px 0 4px}
+select,input{width:100%;padding:11px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips button{border:1px solid var(--line);background:#F7F9FB;border-radius:99px;padding:6px 11px;font-size:12.5px;color:var(--ink)}
+.go{width:100%;margin-top:12px;border:none;background:var(--navy);color:#fff;border-radius:12px;padding:13px;font-size:15px;font-weight:700}
+.go:disabled{opacity:.6}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + var(--sb))}
+nav.tabs button{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:#9CA3AF;padding:4px 0}
+nav.tabs button b{font-size:21px;line-height:1.1;filter:grayscale(1);opacity:.6}
+nav.tabs button.on{color:var(--navy);font-weight:700}nav.tabs button.on b{filter:none;opacity:1}
+#toast{position:fixed;left:50%;bottom:calc(90px + var(--sb));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;font-size:13.5px;display:none;max-width:90%;z-index:9;text-align:center}
+#toast.err{background:var(--red)}
+.gate{padding:40px 24px;text-align:center;color:var(--muted)}
+.gate img{width:96px;height:96px;border-radius:22px;margin-bottom:16px}
+.skel{opacity:.55}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div><h1>BLACK MINERAL</h1><div class="sub" id="sub">загрузка…</div></div>
+    <button class="ref" id="refBtn" onclick="load(true)">⟳</button>
+  </div>
+</header>
+
+<main>
+  <section class="view on" id="v-dash">
+    <div class="kpis">
+      <div class="k" style="border-color:#1A4A8A"><div class="l" style="color:#1A4A8A">💰 Деньги</div><div class="v" id="k1">—</div><div class="s" id="k1s"></div></div>
+      <div class="k" style="border-color:#1E6B34"><div class="l" style="color:#1E6B34">⛏ Уголь</div><div class="v" id="k2">—</div><div class="s" id="k2s"></div></div>
+      <div class="k" style="border-color:#C98A00"><div class="l" style="color:#8A5A00">📥 Нам должны</div><div class="v" id="k3">—</div><div class="s" id="k3s"></div></div>
+      <div class="k" style="border-color:#B42318"><div class="l" style="color:#B42318">📤 Мы должны</div><div class="v" id="k4">—</div><div class="s" id="k4s"></div></div>
+    </div>
+    <div class="card"><h3>⛏ Уголь по станциям</h3><div id="bars"></div></div>
+    <div class="card"><h3>🧾 Продажи</h3><div class="mini" id="sales"></div></div>
+    <div class="card"><h3>🏦 Деньги по счетам</h3><div id="acc"></div></div>
+  </section>
+
+  <section class="view" id="v-debts">
+    <div class="card"><h3>📥 Нам должны клиенты</h3><div id="deb"></div></div>
+    <div class="card"><h3>📤 Мы должны поставщикам</h3><div id="cred"></div></div>
+  </section>
+
+  <section class="view" id="v-stock">
+    <div class="card"><h3>⛏ Остатки угля, тонн</h3><div style="overflow-x:auto"><table id="prod"></table></div></div>
+    <div class="card"><h3>💵 Стоимость склада</h3><div id="stockv"></div></div>
+  </section>
+
+  <section class="view" id="v-docs">
+    <div class="card">
+      <div class="doc"><div class="e">🤝</div><div><h4>Акт сверки</h4><p>С клиентом или поставщиком: сальдо, отгрузки, оплаты, итог прописью и подписи.</p></div></div>
+      <label>Контрагент</label><select id="a-party"><option value="">загрузка…</option></select>
+      <div class="two"><div><label>с</label><input type="date" id="a-from"></div><div><label>по</label><input type="date" id="a-to"></div></div>
+      <div class="chips" data-p="a"></div>
+      <button class="go" onclick="pdf('akt',this)">Скачать PDF</button>
+    </div>
+    <div class="card">
+      <div class="doc"><div class="e">💵</div><div><h4>Приходы и расходы</h4><p>Движение денег: остатки по счетам, статьи, реестр операций.</p></div></div>
+      <label>Счёт</label><select id="d-acc"><option value="">Все счета</option></select>
+      <div class="two"><div><label>с</label><input type="date" id="d-from"></div><div><label>по</label><input type="date" id="d-to"></div></div>
+      <div class="chips" data-p="d"></div>
+      <button class="go" onclick="pdf('dds',this)">Скачать PDF</button>
+    </div>
+    <div class="card">
+      <div class="doc"><div class="e">📋</div><div><h4>Сводный отчёт</h4><p>Всё главное на сегодня на одной странице.</p></div></div>
+      <button class="go" onclick="pdf('summary',this)">Скачать PDF</button>
+    </div>
+  </section>
+
+  <section class="view" id="v-gate">
+    <div class="gate"><img src="icon-180.png" alt=""><h3 style="color:var(--navy);margin:0 0 8px">Нужна ссылка доступа</h3>
+      <p>Откройте приложение по персональной ссылке, которую прислал администратор. После этого добавьте его на экран «Домой».</p></div>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs">
+  <button class="on" data-v="dash"><b>📊</b>Панель</button>
+  <button data-v="debts"><b>🤝</b>Долги</button>
+  <button data-v="stock"><b>⛏</b>Склады</button>
+  <button data-v="docs"><b>📄</b>Документы</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+var API='https://script.google.com/macros/s/AKfycbwocMnJ8wofRt3TZrJ4TOUk8e0rBemMNzzN43MgspMt_oNZr-yAh2ORfzqUulYu8A/exec';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var K=new URLSearchParams(location.search).get('k')||ls('bm_k')||'';
+if(K)ls('bm_k',K);
+
+function $(id){return document.getElementById(id)}
+function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
+function usd(n){n=Number(n)||0;return(n<0?'−$':'$')+Math.abs(n).toLocaleString('ru-RU',{maximumFractionDigits:0})}
+function ton(n){return(Number(n)||0).toLocaleString('ru-RU',{maximumFractionDigits:1})}
+function num(n){return(Number(n)||0).toLocaleString('ru-RU',{maximumFractionDigits:0})}
+function set(id,h,neg){var e=$(id);e.innerHTML=h;if(neg!==undefined)e.classList.toggle('neg',!!neg)}
+var tt;function toast(m,err){var e=$('toast');e.textContent=m;e.className=err?'err':'';e.style.display='block';clearTimeout(tt);tt=setTimeout(function(){e.style.display='none'},err?6000:3500)}
+
+function api(q){return fetch(API+'?k='+encodeURIComponent(K)+'&'+q,{redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'Ошибка');return j.data})}
+
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){show(b.getAttribute('data-v'))}});
+function show(v){document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v)});
+  document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
+  window.scrollTo(0,0);if(v==='docs')initDocs()}
+
+function render(d){
+  set('sub','обновлено '+esc(d.date)+(d.rate?' · 1 $ = '+num(d.rate)+' сум':''));
+  set('k1',usd(d.money),d.money<0);set('k1s','нал '+usd(d.cash)+' · безнал '+usd(d.bank));
+  set('k2',ton(d.stockT)+' т');set('k2s','на '+usd(d.stockUsd));
+  set('k3',usd(d.recv));set('k3s',d.overdue>0?'<span class="pill p-red">просрочено '+usd(d.overdue)+'</span>':(d.recv>0?'<span class="pill p-ok">без просрочки</span>':'долгов нет'));
+  set('k4',usd(d.pay));set('k4s',d.payWeek>0?'<span class="pill p-amber">на неделе '+usd(d.payWeek)+'</span>':'на неделе платежей нет');
+  var max=Math.max.apply(null,d.stationTotals.map(function(s){return s.t}).concat([1]));
+  set('bars',d.stationTotals.map(function(s){return '<div class="bar"><span>'+esc(s.name)+'</span><div class="track"><i style="width:'+Math.max(0,s.t/max*100)+'%"></i></div><b>'+ton(s.t)+' т</b></div>'}).join(''));
+  var m=d.salesMonth?Math.round(d.gpMonth/d.salesMonth*100)+'%':'—';
+  set('sales','<div><span>Сегодня</span><b>'+usd(d.salesToday)+'</b></div><div><span>За месяц</span><b>'+usd(d.salesMonth)+'</b></div><div><span>Прибыль за месяц</span><b>'+usd(d.gpMonth)+'</b></div><div><span>Маржа</span><b>'+m+'</b></div>');
+  set('acc',d.accounts.map(function(a){return '<div class="row"><div class="n">'+esc(a.name)+'<small>'+(a.bal?num(a.bal)+' '+esc(a.cur):'—')+'</small></div><div class="a'+(a.usd<0?' neg':'')+'">'+(a.usd?usd(a.usd):'—')+'</div></div>'}).join(''));
+  set('deb',d.debtors.length?d.debtors.map(function(x){return '<div class="row"><div class="n">'+esc(x.name)+(x.over>0?'<br><span class="pill p-red">просрочено '+usd(x.over)+'</span>':'')+'</div><div class="a">'+usd(x.debt)+'</div></div>'}).join(''):'<div class="empty">Долгов нет</div>');
+  set('cred',d.creditors.length?d.creditors.map(function(x){return '<div class="row"><div class="n">'+esc(x.name)+(x.week>0?'<br><span class="pill p-amber">оплатить за 7 дней '+usd(x.week)+'</span>':'')+'</div><div class="a">'+usd(x.debt)+'</div></div>'}).join(''):'<div class="empty">Долгов нет</div>');
+  var h='<tr><th>Марка</th>'+d.stations.map(function(s){return '<th>'+esc(s)+'</th>'}).join('')+'<th>Итого</th></tr>';
+  if(!d.products.length)h+='<tr><td colspan="5" class="empty">Нет данных</td></tr>';
+  d.products.forEach(function(p){h+='<tr><td>'+esc(p.name)+'</td>'+p.by.map(function(x){return '<td>'+(x?ton(x):'—')+'</td>'}).join('')+'<td><b>'+ton(p.total)+'</b></td></tr>'});
+  if(d.products.length>1)h+='<tr class="tot"><td>Всего</td>'+d.stationTotals.map(function(s){return '<td>'+ton(s.t)+'</td>'}).join('')+'<td>'+ton(d.stockT)+'</td></tr>';
+  set('prod',h);
+  set('stockv',d.products.map(function(p){return '<div class="row"><div class="n">'+esc(p.name)+'<small>'+ton(p.total)+' т × '+(p.cost?'$'+p.cost.toFixed(2):'—')+'</small></div><div class="a">'+usd(p.value)+'</div></div>'}).join('')+'<div class="row"><div class="n"><b>Итого</b></div><div class="a">'+usd(d.stockUsd)+'</div></div>');
+}
+
+var busy=false;
+function load(manual){
+  if(!K){show('gate');$('tabs').style.display='none';set('sub','нет доступа');return}
+  if(busy)return;busy=true;$('refBtn').textContent='…';
+  api('api=dash').then(function(d){ls('bm_last',JSON.stringify(d));render(d);document.body.classList.remove('skel');if(manual)toast('Данные обновлены')})
+  .catch(function(e){toast('Не удалось обновить: '+e.message,1)})
+  .then(function(){busy=false;$('refBtn').textContent='⟳'});
+}
+
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function setP(p,a,b){$(p+'-from').value=iso(a);$(p+'-to').value=iso(b)}
+var Q=[['Этот месяц',function(t){return[new Date(t.getFullYear(),t.getMonth(),1),t]}],['Прошлый месяц',function(t){return[new Date(t.getFullYear(),t.getMonth()-1,1),new Date(t.getFullYear(),t.getMonth(),0)]}],['Квартал',function(t){return[new Date(t.getFullYear(),Math.floor(t.getMonth()/3)*3,1),t]}],['С начала года',function(t){return[new Date(t.getFullYear(),0,1),t]}]];
+var docsReady=false;
+function initDocs(){
+  if(docsReady)return;docsReady=true;var t=new Date();
+  document.querySelectorAll('.chips').forEach(function(c){var p=c.getAttribute('data-p');Q.forEach(function(x){var b=document.createElement('button');b.textContent=x[0];b.onclick=function(){var r=x[1](new Date());setP(p,r[0],r[1])};c.appendChild(b)});setP(p,new Date(t.getFullYear(),t.getMonth(),1),t)});
+  api('api=lists').then(function(l){
+    $('a-party').innerHTML=l.parties.length?l.parties.map(function(p){return '<option>'+esc(p)+'</option>'}).join(''):'<option value="">— нет контрагентов —</option>';
+    $('d-acc').innerHTML='<option value="">Все счета</option>'+l.accounts.map(function(a){return '<option>'+esc(a)+'</option>'}).join('');
+  }).catch(function(e){docsReady=false;toast('Ошибка: '+e.message,1)});
+}
+function pdf(kind,btn){
+  var q='api='+kind;
+  if(kind==='akt'){if(!$('a-party').value)return toast('Выберите контрагента',1);q+='&party='+encodeURIComponent($('a-party').value)+'&from='+$('a-from').value+'&to='+$('a-to').value}
+  if(kind==='dds')q+='&from='+$('d-from').value+'&to='+$('d-to').value+'&acc='+encodeURIComponent($('d-acc').value);
+  var old=btn.textContent;btn.disabled=true;btn.textContent='Готовлю PDF…';
+  api(q).then(function(f){
+    var b=atob(f.b64),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+    var blob=new Blob([u],{type:'application/pdf'});var file;
+    try{file=new File([blob],f.name,{type:'application/pdf'})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){return navigator.share({files:[file],title:f.name}).catch(function(){})}
+    var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},120000);toast('Готово: '+f.name);
+  }).catch(function(e){toast('Ошибка: '+e.message,1)}).then(function(){btn.disabled=false;btn.textContent=old});
+}
+
+var last=ls('bm_last');if(last){try{render(JSON.parse(last))}catch(e){}}else document.body.classList.add('skel');
+load();
+document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
+setInterval(function(){if(!document.hidden)load()},5*60*1000);
+</script>
+</body>
+</html>
