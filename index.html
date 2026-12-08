@@ -54,6 +54,25 @@ select,input{width:100%;padding:11px 10px;border:1px solid var(--line);border-ra
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips button{border:1px solid var(--line);background:#F7F9FB;border-radius:99px;padding:6px 11px;font-size:12.5px;color:var(--ink)}
 .go{width:100%;margin-top:12px;border:none;background:var(--navy);color:#fff;border-radius:12px;padding:13px;font-size:15px;font-weight:700}
 .go:disabled{opacity:.6}
+.seg{display:flex;background:#EEF1F4;border-radius:10px;padding:3px;gap:3px;margin-bottom:8px}
+.seg button{flex:1;border:none;background:none;border-radius:8px;padding:8px 4px;font-size:13px;color:var(--muted);font-weight:600}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.plist{max-height:220px;overflow-y:auto;margin-top:6px;border:1px solid var(--line);border-radius:10px}
+.plist button{display:flex;justify-content:space-between;width:100%;text-align:left;border:none;border-bottom:1px solid #F1F2F4;background:#fff;padding:11px 12px;font-size:14.5px;color:var(--ink)}
+.plist button:last-child{border-bottom:none}.plist button small{color:var(--muted);font-size:11.5px}
+.plist button.sel{background:#E8F0FE;color:var(--navy);font-weight:700}
+.plist .empty{padding:10px 12px}
+.sec{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:12px 0 2px}
+.go.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.av{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.av h5{margin:0 0 2px;font-size:15px;color:var(--navy)}.av .per{font-size:12px;color:var(--muted);margin-bottom:10px}
+.res{border-radius:12px;padding:11px 12px;font-size:14px;font-weight:700;margin:10px 0}
+.res small{display:block;font-weight:400;font-size:12px;margin-top:3px;opacity:.85}
+.op{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #F1F2F4}
+.op .d{font-size:12px;color:var(--muted);min-width:68px}.op .t{flex:1;font-size:13.5px}.op .t small{display:block;color:var(--muted);font-size:12px}
+.op .m{text-align:right;white-space:nowrap;font-weight:700;font-size:14px}.op .m small{display:block;font-weight:600;font-size:11px}
+.dk{color:var(--blue)}.kr{color:var(--green)}
+.leg{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + var(--sb))}
 nav.tabs button{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:#9CA3AF;padding:4px 0}
 nav.tabs button b{font-size:21px;line-height:1.1;filter:grayscale(1);opacity:.6}
@@ -99,17 +118,23 @@ nav.tabs button.on{color:var(--navy);font-weight:700}nav.tabs button.on b{filter
   <section class="view" id="v-docs">
     <div class="card">
       <div class="doc"><div class="e">🤝</div><div><h4>Акт сверки</h4><p>С клиентом или поставщиком: сальдо, отгрузки, оплаты, итог прописью и подписи.</p></div></div>
-      <label>Контрагент</label><select id="a-party"><option value="">загрузка…</option></select>
+      <label>Контрагент</label>
+      <div class="seg" id="a-seg"><button data-t="Клиент" class="on">Покупатели</button><button data-t="Поставщик">Поставщики</button><button data-t="">Все</button></div>
+      <input id="a-q" placeholder="🔍 Поиск: начните вводить название" autocomplete="off" oninput="plist()">
+      <input type="hidden" id="a-party">
+      <div class="plist" id="a-list"><div class="empty">загрузка…</div></div>
       <div class="two"><div><label>с</label><input type="date" id="a-from"></div><div><label>по</label><input type="date" id="a-to"></div></div>
       <div class="chips" data-p="a"></div>
-      <button class="go" onclick="pdf('akt',this)">Скачать PDF</button>
+      <div class="two"><button class="go" onclick="viewAkt(this)">👁 Показать</button><button class="go alt" onclick="pdf('akt',this)">📄 PDF</button></div>
+      <div id="a-view"></div>
     </div>
     <div class="card">
       <div class="doc"><div class="e">💵</div><div><h4>Приходы и расходы</h4><p>Движение денег: остатки по счетам, статьи, реестр операций.</p></div></div>
       <label>Счёт</label><select id="d-acc"><option value="">Все счета</option></select>
       <div class="two"><div><label>с</label><input type="date" id="d-from"></div><div><label>по</label><input type="date" id="d-to"></div></div>
       <div class="chips" data-p="d"></div>
-      <button class="go" onclick="pdf('dds',this)">Скачать PDF</button>
+      <div class="two"><button class="go" onclick="viewDds(this)">👁 Показать</button><button class="go alt" onclick="pdf('dds',this)">📄 PDF</button></div>
+      <div id="d-view"></div>
     </div>
     <div class="card">
       <div class="doc"><div class="e">📋</div><div><h4>Сводный отчёт</h4><p>Всё главное на сегодня на одной странице.</p></div></div>
@@ -156,7 +181,7 @@ function render(d){
   set('sub','обновлено '+esc(d.date)+(d.rate?' · 1 $ = '+num(d.rate)+' сум':''));
   set('k1',usd(d.money),d.money<0);set('k1s','нал '+usd(d.cash)+' · безнал '+usd(d.bank));
   set('k2',ton(d.stockT)+' т');set('k2s','на '+usd(d.stockUsd));
-  set('k3',usd(d.recv));set('k3s',d.overdue>0?'<span class="pill p-red">просрочено '+usd(d.overdue)+'</span>':(d.recv>0?'<span class="pill p-ok">без просрочки</span>':'долгов нет'));
+  set('k3',usd(d.recv));set('k3s',d.overdue>0.5?'<span class="pill p-red">просрочено '+usd(d.overdue)+'</span>':(d.recv>0?'<span class="pill p-ok">без просрочки</span>':'долгов нет'));
   set('k4',usd(d.pay));set('k4s',d.payWeek>0?'<span class="pill p-amber">на неделе '+usd(d.payWeek)+'</span>':'на неделе платежей нет');
   var max=Math.max.apply(null,d.stationTotals.map(function(s){return s.t}).concat([1]));
   set('bars',d.stationTotals.map(function(s){return '<div class="bar"><span>'+esc(s.name)+'</span><div class="track"><i style="width:'+Math.max(0,s.t/max*100)+'%"></i></div><b>'+ton(s.t)+' т</b></div>'}).join(''));
@@ -190,7 +215,7 @@ function initDocs(){
   if(docsReady)return;docsReady=true;var t=new Date();
   document.querySelectorAll('.chips').forEach(function(c){var p=c.getAttribute('data-p');Q.forEach(function(x){var b=document.createElement('button');b.textContent=x[0];b.onclick=function(){var r=x[1](new Date());setP(p,r[0],r[1])};c.appendChild(b)});setP(p,new Date(t.getFullYear(),t.getMonth(),1),t)});
   api('api=lists').then(function(l){
-    $('a-party').innerHTML=l.parties.length?l.parties.map(function(p){return '<option>'+esc(p)+'</option>'}).join(''):'<option value="">— нет контрагентов —</option>';
+    PARTIES=l.typed||l.parties.map(function(n){return{name:n,type:''}});plist();
     $('d-acc').innerHTML='<option value="">Все счета</option>'+l.accounts.map(function(a){return '<option>'+esc(a)+'</option>'}).join('');
   }).catch(function(e){docsReady=false;toast('Ошибка: '+e.message,1)});
 }
@@ -206,6 +231,46 @@ function pdf(kind,btn){
     if(file&&navigator.canShare&&navigator.canShare({files:[file]})){return navigator.share({files:[file],title:f.name}).catch(function(){})}
     var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(url)},120000);toast('Готово: '+f.name);
+  }).catch(function(e){toast('Ошибка: '+e.message,1)}).then(function(){btn.disabled=false;btn.textContent=old});
+}
+
+var PARTIES=[],SEG='Клиент';
+document.querySelectorAll('#a-seg button').forEach(function(b){b.onclick=function(){SEG=b.getAttribute('data-t');document.querySelectorAll('#a-seg button').forEach(function(x){x.classList.toggle('on',x===b)});plist()}});
+function plist(){
+  var q=($('a-q').value||'').trim().toLowerCase(),sel=$('a-party').value;
+  var f=PARTIES.filter(function(p){return(!SEG||p.type===SEG)&&(!q||p.name.toLowerCase().indexOf(q)>=0)});
+  var lab={'Клиент':'покупатель','Поставщик':'поставщик','Прочее':'прочее'};
+  $('a-list').innerHTML=f.length?f.slice(0,60).map(function(p){return '<button type="button" class="'+(p.name===sel?'sel':'')+'" data-n="'+esc(p.name)+'">'+esc(p.name)+(SEG?'':'<small>'+(lab[p.type]||'')+'</small>')+'</button>'}).join('')+(f.length>60?'<div class="empty">… ещё '+(f.length-60)+', уточните поиск</div>':''):'<div class="empty">Ничего не найдено</div>';
+  $('a-list').querySelectorAll('button').forEach(function(b){b.onclick=function(){$('a-party').value=b.getAttribute('data-n');$('a-q').value=b.getAttribute('data-n');plist()}});
+}
+function viewDds(btn){
+  var old=btn.textContent;btn.disabled=true;btn.textContent='Загружаю…';
+  api('api=ddsdata&from='+$('d-from').value+'&to='+$('d-to').value+'&acc='+encodeURIComponent($('d-acc').value)).then(function(r){
+    var T=r.total,h='<div class="av"><h5>Приходы и расходы'+(r.acc?' · '+esc(r.acc):'')+'</h5><div class="per">с '+esc(r.from)+' по '+esc(r.to)+' · суммы в USD по курсу операций</div>';
+    h+='<div class="mini"><div><span>На начало</span><b class="'+(T.open<0?'neg':'')+'">'+usd(T.open)+'</b></div><div><span>На конец</span><b class="'+(T.close<0?'neg':'')+'">'+usd(T.close)+'</b></div><div><span>Поступило</span><b class="kr">+'+usd(T.inc)+'</b></div><div><span>Списано</span><b class="neg">−'+usd(T.exp).replace('$','$')+'</b></div></div>';
+    h+='<div class="sec">Счета</div>'+r.accounts.map(function(a){return '<div class="row"><div class="n">'+esc(a.name)+'<small>было '+num(a.open)+' · +'+num(a.inc)+' · −'+num(a.exp)+'</small></div><div class="a'+(a.close<0?' neg':'')+'">'+num(a.close)+' '+esc(a.cur)+'</div></div>'}).join('');
+    function arts(list,cls,sign){return list.length?list.map(function(x){return '<div class="row"><div class="n">'+esc(x.name)+'</div><div class="a '+cls+'">'+sign+usd(x.usd)+'</div></div>'}).join(''):'<div class="empty">нет</div>'}
+    h+='<div class="sec">Поступления по статьям</div>'+arts(r.inc,'kr','+');
+    h+='<div class="sec">Расходы по статьям</div>'+arts(r.exp,'neg','−');
+    h+='<div class="sec">Операции ('+(r.ops.length+r.more)+')</div>'+(r.ops.length?r.ops.map(function(o){var w=[o.party,o.doc,o.com].filter(Boolean).join(' · ');return '<div class="op"><div class="d">'+esc(o.date)+'</div><div class="t">'+esc(o.art)+'<small>'+esc(o.acc)+(w?' · '+esc(w):'')+'</small></div><div class="m '+(o.isIn?'kr':'neg')+'">'+(o.isIn?'+':'−')+num(o.amt)+'<small>'+esc(o.cur)+'</small></div></div>'}).join(''):'<div class="empty">Операций за период нет</div>')+(r.more?'<div class="empty">… и ещё '+r.more+' — полный список в PDF</div>':'');
+    h+='</div>';$('d-view').innerHTML=h;$('d-view').scrollIntoView({behavior:'smooth',block:'start'});
+  }).catch(function(e){toast('Ошибка: '+e.message,1)}).then(function(){btn.disabled=false;btn.textContent=old});
+}
+
+function usd2(n){n=Number(n)||0;return(n<0?'−$':'$')+Math.abs(n).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function viewAkt(btn){
+  var party=$('a-party').value;if(!party)return toast('Выберите контрагента',1);
+  var old=btn.textContent;btn.disabled=true;btn.textContent='Загружаю…';
+  api('api=aktdata&party='+encodeURIComponent(party)+'&from='+$('a-from').value+'&to='+$('a-to').value).then(function(a){
+    var res;
+    if(Math.abs(a.close)<0.005)res='<div class="res" style="background:var(--green-bg);color:var(--green)">✅ Задолженности нет</div>';
+    else if(a.close>0)res='<div class="res" style="background:var(--amber-bg);color:var(--amber)">'+esc(a.party)+' должен нам '+usd2(a.close)+'<small>'+esc(a.words)+'</small></div>';
+    else res='<div class="res" style="background:var(--red-bg);color:var(--red)">Мы должны '+esc(a.party)+' '+usd2(-a.close)+'<small>'+esc(a.words)+'</small></div>';
+    var h='<div class="av"><h5>Акт сверки · '+esc(a.party)+'</h5><div class="per">'+esc(a.company)+' · с '+esc(a.from)+' по '+esc(a.to)+' · USD</div>'+res;
+    h+='<div class="mini"><div><span>Сальдо на начало</span><b class="'+(a.open<0?'neg':'')+'">'+usd2(a.open)+'</b></div><div><span>Сальдо на конец</span><b class="'+(a.close<0?'neg':'')+'">'+usd2(a.close)+'</b></div><div><span>Дебет за период</span><b class="dk">'+usd2(a.sd)+'</b></div><div><span>Кредит за период</span><b class="kr">'+usd2(a.sc)+'</b></div></div>';
+    h+='<div style="margin-top:8px">'+(a.items.length?a.items.map(function(x){var d=x.deb>0;return '<div class="op"><div class="d">'+esc(x.date)+'</div><div class="t">'+esc(x.text)+'<small>'+esc(x.doc)+'</small></div><div class="m '+(d?'dk':'kr')+'">'+usd2(d?x.deb:x.cred)+'<small>'+(d?'дебет':'кредит')+'</small></div></div>'}).join(''):'<div class="empty">Операций за период нет</div>')+'</div>';
+    h+='<div class="leg">Дебет — отгрузки клиенту и наши оплаты поставщику. Кредит — оплаты от клиента и поставки нам. Сальдо «+» — контрагент должен нам, «−» — мы должны ему.</div></div>';
+    $('a-view').innerHTML=h;$('a-view').scrollIntoView({behavior:'smooth',block:'start'});
   }).catch(function(e){toast('Ошибка: '+e.message,1)}).then(function(){btn.disabled=false;btn.textContent=old});
 }
 
